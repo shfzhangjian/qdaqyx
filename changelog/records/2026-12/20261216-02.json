@@ -1,0 +1,14 @@
+{
+  "id": "20261216-02",
+  "date": "2026-12-16",
+  "time": "10:32",
+  "type": "chore",
+  "scope": "build",
+  "categories": ["engineering", "ui"],
+  "tags": ["构建配置", "Vite", "Sass", "工程版", "package.json", "vite.config.js", "静态资源", "破图修复", "AI.png", "登乘.jpg", "2D地图", "npm run build", "commit", "push"],
+  "title": "补齐工程版构建配置并补入原型缺失资源",
+  "detail": "改了什么：把工作区积压的 9 项未提交改动合并为 1 个提交入库并推送 origin/main——①工程版构建配置 5 文件：package.json（dev/build/preview 脚本与 vue3/vue-router4/pinia2/axios/element-plus2.9 依赖）、package-lock.json、vite.config.js（alias @→src、端口 5174 与 /api 代理、入口 vite-entry.html、outDir dist、SCSS 全局变量注入且跳过 index.scss）、vite-entry.html（工程版入口，不覆盖原型 index.html）、scripts/_setlocaltmp.mjs（TMP/TEMP 重定向到 .localtmp，规避 Windows %TEMP% ACL 下 esbuild 清理报 Access is denied）；②src/styles/index.scss 迁移 Sass 现代 API：@import→@use 'sass:color' + @use variables as *，两处 lighten()→color.adjust(..., $lightness: 10%)；③补入原型已引用但缺失的静态资源：AI.png（258KB，index.html/demo.html 各 18 处引用）、登乘.jpg（244KB，各 1 处）、2D地图（深色版）.svg（186KB，demo.html L27881 线网图）；④本轮留痕：本记录、审计报告 20261216-103200-build-config-assets.md、latest.json 指针、changelog build 再生成索引。\n为什么改：人工要求\"总结所有修改，并提交上传git目录\"（2026-12-16 10:29）。基线 HEAD=55ead22。工程版此前因缺工程配置不可编译（README §5），原型 AI.png/登乘.jpg 在 README L45 登记为缺失破图。\n验证方式：2026-12-16 10:30 npm run build 通过（exit 0，11.52s，dist 约 1.8MB，仅 chunk 超 500kB 提示）；10:31 vite preview 预览入口 HTTP 200（563 字节，验证后已停进程）；changelog build/check 与 check-docs 通过；提交后 git status 干净。浏览器视觉/交互核对、npm ci 干净安装、Pages 部署与人工验收未执行。",
+  "pages": ["repository"],
+  "author": "AI·Agent",
+  "auditReport": "docs/change-reports/2026-12/20261216-103200-build-config-assets.md"
+}

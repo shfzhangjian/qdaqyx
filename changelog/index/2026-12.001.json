@@ -1,5 +1,39 @@
 [
   {
+    "id": "20261216-02",
+    "date": "2026-12-16",
+    "time": "10:32",
+    "type": "chore",
+    "scope": "build",
+    "title": "补齐工程版构建配置并补入原型缺失资源",
+    "pages": [
+      "repository"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "engineering",
+      "ui"
+    ],
+    "tags": [
+      "构建配置",
+      "Vite",
+      "Sass",
+      "工程版",
+      "package.json",
+      "vite.config.js",
+      "静态资源",
+      "破图修复",
+      "AI.png",
+      "登乘.jpg",
+      "2D地图",
+      "npm run build",
+      "commit",
+      "push"
+    ],
+    "file": "changelog/records/2026-12/20261216-02.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-103200-build-config-assets.md"
+  },
+  {
     "id": "20261216-01",
     "date": "2026-12-16",
     "time": "09:12",

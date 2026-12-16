@@ -1,4 +1,5 @@
-@import './variables.scss';
+@use 'sass:color';
+@use './variables.scss' as *;
 
 // 全局样式重置
 * {
@@ -45,8 +46,8 @@ html, body {
 .el-button--success {
   --el-button-bg-color: #{$success-color};
   --el-button-border-color: #{$success-color};
-  --el-button-hover-bg-color: #{lighten($success-color, 10%)};
-  --el-button-hover-border-color: #{lighten($success-color, 10%)};
+  --el-button-hover-bg-color: #{color.adjust($success-color, $lightness: 10%)};
+  --el-button-hover-border-color: #{color.adjust($success-color, $lightness: 10%)};
 }
 
 .el-menu {

@@ -1,23 +1,23 @@
 {
   "version": 1,
-  "total": 20,
+  "total": 21,
   "recentLimit": 50,
   "shardLimit": 100,
   "categories": {
-    "ui": 6,
+    "ui": 7,
     "data": 4,
     "docs": 16,
-    "engineering": 10
+    "engineering": 11
   },
   "buckets": [
     {
       "month": "2026-12",
       "file": "changelog/index/2026-12.001.json",
-      "count": 3,
+      "count": 4,
       "categories": [
-        "docs",
         "engineering",
-        "ui"
+        "ui",
+        "docs"
       ],
       "scopes": [
         "build",
