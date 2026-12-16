@@ -1,29 +1,45 @@
 {
   "version": 1,
-  "total": 7,
+  "total": 20,
   "recentLimit": 50,
   "shardLimit": 100,
   "categories": {
-    "ui": 1,
-    "data": 1,
-    "docs": 5,
-    "engineering": 3
+    "ui": 6,
+    "data": 4,
+    "docs": 16,
+    "engineering": 10
   },
   "buckets": [
     {
-      "month": "2026-10",
-      "file": "changelog/index/2026-10.001.json",
-      "count": 7,
+      "month": "2026-12",
+      "file": "changelog/index/2026-12.001.json",
+      "count": 3,
       "categories": [
-        "ui",
-        "data",
         "docs",
-        "engineering"
+        "engineering",
+        "ui"
       ],
       "scopes": [
-        "changelog",
+        "build",
+        "laptop-teardown"
+      ]
+    },
+    {
+      "month": "2026-10",
+      "file": "changelog/index/2026-10.001.json",
+      "count": 17,
+      "categories": [
         "docs",
-        "build"
+        "engineering",
+        "ui",
+        "data"
+      ],
+      "scopes": [
+        "handoff",
+        "build",
+        "law-enforcement",
+        "changelog",
+        "docs"
       ]
     }
   ]

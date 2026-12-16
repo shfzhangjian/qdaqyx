@@ -16,6 +16,7 @@ export function validate(l){
  assert(types.includes(l.type),`类型非法 ${l.id}`);
  assert(l.title.length<=30||/^20261026-0[1-6]$/.test(l.id),`新增标题超过30字 ${l.id}`);
  for(const k of ['pages','categories','tags'])assert(Array.isArray(l[k])&&l[k].length&&l[k].every(x=>typeof x==='string'&&x.trim()),`缺少有效数组 ${k}`);
+ if(l.auditReport!==undefined)assert(typeof l.auditReport==='string'&&l.auditReport.startsWith('docs/change-reports/')&&!l.auditReport.includes('..')&&existsSync(resolve(root,l.auditReport)),`审计报告引用非法 ${l.id}`);
  assert(l.categories.every(x=>categories.includes(x))&&new Set(l.categories).size===l.categories.length,`分类非法 ${l.id}`);
 }
 function loadRecords(){
@@ -32,7 +33,7 @@ function loadRecords(){
 function artifacts(all){
  const output={};
  function put(path,value){output[path]=json(value);output[path.replace(/\.json$/,'.js')]=`window.CHANGELOG_DATA=window.CHANGELOG_DATA||{};window.CHANGELOG_DATA[${JSON.stringify(path)}]=${JSON.stringify(value)};\n`;}
- const summary=l=>Object.fromEntries(['id','date','time','type','scope','title','pages','author','categories','tags','file'].map(k=>[k,l[k]]));
+ const summary=l=>Object.fromEntries(['id','date','time','type','scope','title','pages','author','categories','tags','file','auditReport'].map(k=>[k,l[k]]));
  const recent=all.slice(0,50).map(summary);put('changelog/recent.json',recent);
  const groups={};for(const l of all)(groups[l.date.slice(0,7)]??=[]).push(l);
  const buckets=[];

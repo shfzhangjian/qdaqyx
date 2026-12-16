@@ -1,0 +1,14 @@
+{
+  "id": "20261216-01",
+  "date": "2026-12-16",
+  "time": "09:12",
+  "type": "chore",
+  "scope": "build",
+  "categories": ["docs", "engineering"],
+  "tags": ["批量提交", "git推送", "未提交改动", "版本整理", "审计交付", "commit", "push", "origin/main"],
+  "title": "批量提交未入库改动并推送远端",
+  "detail": "改了什么：把 2026-10-26 至 2026-12-15 期间积压的 49 项未提交/未跟踪改动按内容分 5 个逻辑提交入库并推送 origin/main——①docs(handoff)：agent.md §10 与审计交付章节、跨工作空间交接规范、审计报告模板与 4 份存量报告、行政执法工单及基线；②feat(prototype)：index.html 新增 9 个应急/AED 页面分支与菜单（+15280/-3784 行）及 src/青铁logo.svg；③chore(prototype)：demo.html 原型较新快照（含事件快报表变体）与根 standalone.html；④feat(laptop-teardown)：拆解台与 film 视频工程整目录；⑤chore(changelog)：12 条存量归档记录、生成索引、scripts 审计校验脚本，及本轮留痕（记录 20261216-01、审计报告 20261216-091057、latest.json 指针）。\n为什么改：人工要求\"总结本次所有修改，提交并推送\"。基线 HEAD=685a09f。\n验证方式：提交前 node scripts/check-docs.mjs 通过；build+check 通过；提交后 git status 干净；push 结果见会话回复。Pages 部署与人工验收未执行。留痕缺口（9 个新页面无历史记录、demo.html 变体无记录）已在审计报告 §3 登记，不追溯伪造。",
+  "pages": ["repository"],
+  "author": "AI·Agent",
+  "auditReport": "docs/change-reports/2026-12/20261216-091057-batch-commit.md"
+}

@@ -3,6 +3,7 @@ import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { validateAuditReport } from './validate-audit.mjs';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const errors = [];
 const read = p => readFileSync(resolve(root, p), 'utf8');
@@ -31,6 +32,12 @@ for (const p of files) {
     if (!content.includes('SHA-256') && !content.includes('git 版本')) errors.push(`${p} 缺少基线标识`);
   }
 }
+try {
+  const pointer=JSON.parse(read('docs/change-reports/latest.json'));
+  if(pointer.version!==1||typeof pointer.latestReport!=='string'||!/^[0-9]{4}-[0-9]{2}\/[A-Za-z0-9][A-Za-z0-9._-]*\.md$/.test(pointer.latestReport)) throw new Error('最新审计指针非法');
+  const reportPath='docs/change-reports/'+pointer.latestReport;
+  for(const error of validateAuditReport(read(reportPath))) errors.push(`${reportPath}：${error}`);
+} catch(e){errors.push(`完成审计检查失败：${e.message}`);}
 try {
   execFileSync(process.execPath, [resolve(root, 'scripts/changelog.mjs'), 'check'], { stdio: 'pipe' });
   console.log(`已检查 ${files.length} 个现行文档；归档与生成索引一致性检查通过`);

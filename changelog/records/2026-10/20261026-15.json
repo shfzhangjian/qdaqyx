@@ -1,0 +1,24 @@
+{
+  "id": "20261026-15",
+  "date": "2026-10-26",
+  "time": "15:00",
+  "type": "fix",
+  "scope": "build",
+  "categories": [
+    "engineering",
+    "docs"
+  ],
+  "tags": [
+    "启动报错",
+    "AdminUserApi",
+    "ClassNotFoundException",
+    "编译恢复",
+    "BPM"
+  ],
+  "title": "恢复后端缺失类并验证依赖解析",
+  "detail": "根因证据：用户启动日志在反射解析BpmFlowableConfiguration时找不到AdminUserApi；源码与本地Maven JAR均包含接口，工作区system/target/classes当时无class。此前终止后台安装后未核验产物完整性为流程遗漏，不能只凭过去编译成功认定当前target完整。\n修复：完整执行mvn -pl yudao-server -am -DskipTests compile，exit0、BUILD SUCCESS，耗时4分10秒；system恢复459个class。再次在不创建Spring上下文的独立校验器中加载AdminUserApi和BPM配置，方法参数/返回类型反射均通过，来源确认为当前target/classes。\n范围：未更改POM/业务逻辑或数据库配置，未启动服务/访问数据库；启动由用户验证。补充故障恢复文档与中断构建后的交接规则。",
+  "pages": [
+    "—"
+  ],
+  "author": "AI·Agent"
+}

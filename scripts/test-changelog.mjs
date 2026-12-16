@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, cpSync, rmSync } from 'node:fs';
+import { readFileSync, writeFileSync, mkdirSync, mkdtempSync, cpSync, rmSync, readdirSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { resolve, join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -13,7 +13,9 @@ const read=p=>JSON.parse(readFileSync(join(temp,p),'utf8'));
 try{
  mkdirSync(join(temp,'scripts'));cpSync(join(root,'scripts/changelog.mjs'),join(temp,'scripts/changelog.mjs'));
  cpSync(join(root,'changelog/records'),join(temp,'changelog/records'),{recursive:true});
+ mkdirSync(join(temp,'docs'),{recursive:true});cpSync(join(root,'docs/change-reports'),join(temp,'docs/change-reports'),{recursive:true});
  const sample=read('changelog/records/2026-10/20261026-07.json');
+ const sourceCount=readdirSync(join(temp,'changelog/records')).flatMap(month=>readdirSync(join(temp,'changelog/records',month)).filter(name=>name.endsWith('.json'))).length;
  for(let n=1;n<=151;n++){
   const id=`20260901-${String(n).padStart(2,'0')}`;
   mkdirSync(join(temp,'changelog/records/2026-09'),{recursive:true});
@@ -21,7 +23,7 @@ try{
  }
  run('build');run('check');
  const m=read('changelog/manifest.json'),recent=read('changelog/recent.json');
- assert.equal(m.total,158);assert.equal(recent.length,50);assert.equal(recent[7].id,'20260901-151');
+ assert.equal(m.total,sourceCount+151);assert.equal(recent.length,50);assert.equal(recent[sourceCount].id,'20260901-151');
  assert.equal(m.buckets.filter(b=>b.month==='2026-09').length,2);
  for(const b of m.buckets){const rows=read(b.file);assert(rows.length<=100);assert(rows.every(l=>!('detail'in l)));}
  const out=run('search','--category','data','--month','2026-09','--keyword','审批','--limit','2');
@@ -29,7 +31,7 @@ try{
  assert.equal(JSON.parse(run('search','--id','20261026-07')).id,'20261026-07');
  assert.throws(()=>run('search','--limit','0'));
  const index=m.buckets[0].file;writeFileSync(join(temp,index),'[]');assert.throws(()=>run('check'));run('build');
- console.log('通过：158 条跨月记录、50 条窗口、100 条分片、三位序号排序、限量检索、单条全文与过期索引拒绝');
+ console.log(`通过：${sourceCount+151} 条跨月记录、50 条窗口、100 条分片、三位序号排序、限量检索、单条全文与过期索引拒绝`);
 
  // 在最小 DOM 中执行实际 UI 脚本，验证事件和按需加载，不替代真实浏览器视觉检查。
  const elements=new Map();
@@ -44,7 +46,7 @@ try{
  vm.runInContext(readFileSync(join(root,'changelog/ui.js'),'utf8'),context);
  assert.equal(requested.length,0);assert(elements.get('count').textContent.includes('50 / 50'));
  elements.get('f-category').value='data';elements.get('f-category').listeners.change();
- assert(elements.get('count').textContent.includes('44 / 50'));
+ assert(elements.get('count').textContent.includes(`${recent.filter(l=>l.categories.includes('data')).length} / 50`));
  elements.get('f-category').value='';elements.get('f-kw').value='不存在的关键词';elements.get('f-kw').listeners.input();assert.equal(elements.get('empty').style.display,'block');
  elements.get('f-kw').value='';elements.get('f-kw').listeners.input();
  const detail=element(),item={dataset:{id:recent[0].id},classList:{toggle:()=>true},querySelector:()=>detail};

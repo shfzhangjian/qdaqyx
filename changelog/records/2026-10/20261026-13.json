@@ -1,0 +1,23 @@
+{
+  "id": "20261026-13",
+  "date": "2026-10-26",
+  "time": "13:28",
+  "type": "docs",
+  "scope": "handoff",
+  "categories": [
+    "docs",
+    "engineering"
+  ],
+  "tags": [
+    "dev",
+    "qdaq1016",
+    "环境核对",
+    "行政执法"
+  ],
+  "title": "复核用户更新后的本地主库配置",
+  "detail": "用户告知已更新dev数据库。本轮读取有效占位符后的配置，确认master=127.0.0.1:3306/qdaq1016，并直接按该配置READ ONLY连接返回qdaq1016；primary=master，slave仍qdaq1001且lazy=true，行政执法相关controller/service/mapper未见显式从库切换。仅核对并同步交接记录，未编辑配置、启动应用、执行迁移或写数据；devqd未在本轮重核。",
+  "pages": [
+    "law-violation-record"
+  ],
+  "author": "AI·Agent"
+}

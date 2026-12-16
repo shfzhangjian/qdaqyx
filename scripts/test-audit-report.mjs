@@ -1,0 +1,10 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { validateAuditReport, auditHeadings } from './validate-audit.mjs';
+const index=JSON.parse(readFileSync(new URL('../docs/change-reports/latest.json',import.meta.url),'utf8'));
+const valid=readFileSync(new URL('../docs/change-reports/'+index.latestReport,import.meta.url),'utf8');
+assert.deepEqual(validateAuditReport(valid),[]);
+for(const heading of auditHeadings)assert(validateAuditReport(valid.replace(heading,'## 缺失章节')).length>0,heading);
+assert(validateAuditReport(valid.replace('| 对比项 | 修改前 | 修改后 | 证据/位置 |','| 不完整 | 表格 |')).length>0);
+assert(validateAuditReport(valid+'\n<填写实际证据>').length>0);
+console.log('审计结构正例及8项缺失/占位反例通过；不代表人工验收。');
