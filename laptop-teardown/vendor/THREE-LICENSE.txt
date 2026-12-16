@@ -1,0 +1,7 @@
+three.js r160 (MIT) 内置副本
+来源: https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js
+build/three.module.js
+examples/jsm/controls/OrbitControls.js
+examples/jsm/renderers/CSS2DRenderer.js
+examples/jsm/environments/RoomEnvironment.js
+examples/jsm/geometries/RoundedBoxGeometry.js

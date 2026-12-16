@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1280, height=720" />
+    <title>笔记本组装指引 · MODEL X14</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./lib/three/build/three.module.js",
+          "three/addons/": "./lib/three/examples/jsm/"
+        }
+      }
+    </script>
+    <script src="./lib/gsap.min.js"></script>
+    <style>
+      * { box-sizing: border-box; }
+      html, body { margin: 0; height: 100%; background: #070a0f; }
+      body { font-family: sans-serif; color: #dbe2ea; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      #film-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+      .clip { position: absolute; inset: 0; }
+
+      /* ---------- 居中卡（片头 / 片尾）：定时元素自身即卡片 ---------- */
+      .centercard {
+        position: absolute; inset: 0; display: grid; place-items: center;
+        text-align: center; padding: 0 80px;
+        background: radial-gradient(ellipse 62% 58% at 50% 50%, rgba(6, 9, 13, .95) 0%, rgba(6, 9, 13, .9) 46%, rgba(6, 9, 13, 0) 80%);
+      }
+      .kicker { font-family: monospace; font-size: 19px; letter-spacing: .34em; color: #f0a63a; margin: 0 0 18px; }
+      .big-title { font-size: 68px; font-weight: 700; letter-spacing: .06em; margin: 0 0 20px; color: #f2f6fa; }
+      .big-sub { font-family: monospace; font-size: 19px; color: #97a1ad; margin: 0 0 14px; letter-spacing: .08em; }
+      .big-note { font-size: 19px; color: #98a2ae; margin: 0; }
+      .rule { border: 0; width: 84px; height: 3px; background: #f0a63a; margin: 26px auto 0; border-radius: 2px; }
+
+      /* ---------- 步骤字幕卡：定时元素自身即卡片，子元素无 div ---------- */
+      section[data-cap] {
+        position: absolute; inset: auto; left: 44px; bottom: 58px; width: 560px;
+        background: rgba(9, 12, 17, .94);
+        border: 1px solid rgba(255, 255, 255, .09);
+        border-left: 4px solid #f0a63a;
+        border-radius: 12px;
+        padding: 18px 22px 16px;
+      }
+      .cap-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 8px; }
+      .cap-no { font-family: monospace; font-size: 19px; color: #f0a63a; letter-spacing: .18em; }
+      .cap-en { font-family: monospace; font-size: 19px; color: #b6bfc9; letter-spacing: .06em; }
+      .cap-title { font-size: 30px; font-weight: 700; color: #f2f6fa; margin: 0 0 8px; letter-spacing: .02em; }
+      .cap-meta { font-family: monospace; font-size: 19px; color: #57cfd6; margin: 0 0 8px; }
+      .cap-tip { font-size: 19px; line-height: 1.55; color: #d5dce4; margin: 0; }
+
+      /* ---------- 常驻 HUD（id 选择器覆盖 .clip 的 inset） ---------- */
+      #film-wm {
+        position: absolute; inset: auto; top: 20px; left: 26px;
+        font-family: monospace; font-size: 19px; letter-spacing: .22em; color: #c6cdd6;
+        background: rgba(8, 11, 16, .92); border: 1px solid rgba(255, 255, 255, .08);
+        border-radius: 8px; padding: 7px 12px;
+      }
+      #film-prog-track { position: absolute; inset: auto; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(255, 255, 255, .07); }
+      #film-prog-bar { position: absolute; inset: auto; left: 0; bottom: 0; width: 100%; height: 4px; background: linear-gradient(90deg, #f0a63a, #57cfd6); transform-origin: left center; }
+      #film-fade { position: absolute; inset: 0; background: #05070a; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-width="1280" data-height="720" data-duration="60.5" data-fps="24">
+      <canvas id="film-canvas" data-layout-allow-overflow></canvas>
+
+      <!-- 片头 0 – 3.0 -->
+      <section id="film-intro" class="clip centercard" data-start="0" data-duration="3" data-track-index="1">
+        <p class="kicker">TEARDOWN SERIES · ASSEMBLY</p>
+        <h1 class="big-title">笔记本组装指引</h1>
+        <p class="big-sub">MODEL X14 · 18 PARTS · 42 SCREWS · 12 STEPS</p>
+        <p class="big-note">镜头跟随安装顺序</p>
+        <hr class="rule" />
+      </section>
+
+      <!-- 12 个安装步骤字幕卡 -->
+      <section id="film-cap-1" class="clip" data-cap data-start="3" data-duration="5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 01 / 12</span><span class="cap-en">System Board</span></p>
+        <h2 class="cap-title">主板（含 CPU / GPU）</h2>
+        <p class="cap-meta">PH0 十字 · 6 × M2×3 · 对角紧固</p>
+        <p class="cap-tip">接口先入槽，对角拧紧六钉。</p>
+      </section>
+      <section id="film-cap-2" class="clip" data-cap data-start="8" data-duration="4.5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 02 / 12</span><span class="cap-en">SO-DIMM ×2</span></p>
+        <h2 class="cap-title">内存 ×2</h2>
+        <p class="cap-meta">免工具 · 两侧金属卡扣 · DDR5</p>
+        <p class="cap-tip">斜插 30° 压下，卡扣锁紧。</p>
+      </section>
+      <section id="film-cap-3" class="clip" data-cap data-start="12.5" data-duration="3.5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 03 / 12</span><span class="cap-en">NVMe SSD</span></p>
+        <h2 class="cap-title">固态硬盘 M.2 2280</h2>
+        <p class="cap-meta">PH0 · 1 × M2×3 · PCIe 4.0</p>
+        <p class="cap-tip">15° 推到底，压下锁钉。</p>
+      </section>
+      <section id="film-cap-4" class="clip" data-cap data-start="16" data-duration="3.5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 04 / 12</span><span class="cap-en">Wi-Fi Module</span></p>
+        <h2 class="cap-title">无线网卡</h2>
+        <p class="cap-meta">PH0 + 起线棒 · 1 × M2×2.5</p>
+        <p class="cap-tip">天线扣垂直按，先 MAIN 后 AUX。</p>
+      </section>
+      <section id="film-cap-5" class="clip" data-cap data-start="19.5" data-duration="5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 05 / 12</span><span class="cap-en">Cooling Module</span></p>
+        <h2 class="cap-title">散热模组（双风扇 + 热管）</h2>
+        <p class="cap-meta">PH1 · 4 × 弹簧螺丝 · 对角 1→4</p>
+        <p class="cap-tip">弹簧螺丝对角逐圈拧紧。</p>
+      </section>
+      <section id="film-cap-6" class="clip" data-cap data-start="24.5" data-duration="4" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 06 / 12</span><span class="cap-en">Speakers + I/O</span></p>
+        <h2 class="cap-title">扬声器 + 右侧 IO 小板</h2>
+        <p class="cap-meta">PH0 · 3 × M2 · 线序拍照</p>
+        <p class="cap-tip">线序拍照，FPC 入槽再锁。</p>
+      </section>
+      <section id="film-cap-7" class="clip" data-cap data-start="28.5" data-duration="4" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 07 / 12</span><span class="cap-en">Li-Po Battery</span></p>
+        <h2 class="cap-title">锂聚合物电池</h2>
+        <p class="cap-meta">PH0 · 4 × M2×4 · 扭矩 0.8 kgf·cm</p>
+        <p class="cap-tip">对准缺口垂直压下连接器。</p>
+      </section>
+      <section id="film-cap-8" class="clip" data-cap data-start="32.5" data-duration="4" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 08 / 12</span><span class="cap-en">Bottom Cover</span></p>
+        <h2 class="cap-title">底盖 · D 面</h2>
+        <p class="cap-meta">PH0 · 11 × M2（两种长度）</p>
+        <p class="cap-tip">长钉入转轴侧孔，勿混用。</p>
+      </section>
+      <section id="film-cap-9" class="clip" data-cap data-start="36.5" data-duration="4.5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 09 / 12</span><span class="cap-en">Keyboard + Touchpad</span></p>
+        <h2 class="cap-title">键盘 + 触控板</h2>
+        <p class="cap-meta">撬片 · 0.5mm 翻盖排线座</p>
+        <p class="cap-tip">排线压条先掀后插。</p>
+      </section>
+      <section id="film-cap-10" class="clip" data-cap data-start="41" data-duration="4" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 10 / 12</span><span class="cap-en">Palmrest / C-cover</span></p>
+        <h2 class="cap-title">掌托总成 · C 面</h2>
+        <p class="cap-meta">PH0 · 4 × M2 · 22 处卡扣</p>
+        <p class="cap-tip">对齐卡扣圈，注意馈线孔。</p>
+      </section>
+      <section id="film-cap-11" class="clip" data-cap data-start="45" data-duration="4" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 11 / 12</span><span class="cap-en">eDP Cable + Hinges</span></p>
+        <h2 class="cap-title">屏线 + 转轴总成</h2>
+        <p class="cap-meta">镊子 / PH1 · 4 × M2.5 · 1.2 kgf·cm</p>
+        <p class="cap-tip">翻盖座水平插，扭矩勿超。</p>
+      </section>
+      <section id="film-cap-12" class="clip" data-cap data-start="49" data-duration="5.5" data-track-index="1">
+        <p class="cap-head"><span class="cap-no">STEP 12 / 12</span><span class="cap-en">Display + Lid + Camera</span></p>
+        <h2 class="cap-title">显示模组 + 上盖 + 摄像头</h2>
+        <p class="cap-meta">PH0 / 吸盘 · 4 × M2×2.5</p>
+        <p class="cap-tip">禁按显示区，A 面逐边扣合。</p>
+      </section>
+
+      <!-- 片尾 54.5 – 60.5 -->
+      <section id="film-outro" class="clip centercard" data-start="54.5" data-duration="6" data-track-index="1">
+        <p class="kicker">ASSEMBLY COMPLETE</p>
+        <h1 class="big-title">组装完毕</h1>
+        <p class="big-sub">18 PARTS · 42 SCREWS · ALL IN PLACE</p>
+        <p class="big-note">虚构机型 · 教学演示数据</p>
+        <hr class="rule" />
+      </section>
+
+      <div id="film-wm" class="clip" data-start="2.8" data-duration="57.7" data-track-index="2">MODEL X14 · ASSEMBLY GUIDE</div>
+      <div id="film-prog-track"></div>
+      <div id="film-prog-bar" class="clip" data-start="0" data-duration="60.5" data-track-index="2"></div>
+      <div id="film-fade" class="clip" data-start="59.4" data-duration="1.1" data-track-index="3"></div>
+    </div>
+
+    <script type="module" src="./js/film.js"></script>
+  </body>
+</html>

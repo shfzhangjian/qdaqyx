@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<title>笔记本拆解 · 交互式三维爆炸视图</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%23141a22'/><rect x='7.5' y='8' width='17' height='11' rx='1.5' fill='none' stroke='%23f0a63a' stroke-width='2'/><path d='M4.5 20.5h23l1.5 4H3z' fill='%2357cfd6'/></svg>" />
+<link rel="stylesheet" href="./styles.css" />
+
+<!-- CDN-BOOTSTRAP:START（构建单文件离线版时整段移除） -->
+<script>
+/* three.js 依赖解析顺序：
+   1) ./vendor/three/  —— 仓库内置副本（r160，离线可用，默认走这条）
+   2) jsdelivr / unpkg —— 内置副本缺失时的 CDN 兜底
+   addons（OrbitControls 等）内部使用裸模块名 "three"，因此必须在任何 type="module"
+   脚本之前注册 importmap（这里动态注入，主源失败时切换备用源后自动重载）。 */
+(function () {
+  var BASES = ['./vendor/three', 'https://cdn.jsdelivr.net/npm/three@0.160.0', 'https://unpkg.com/three@0.160.0'];
+  var i = parseInt(sessionStorage.getItem('ltd_cdn') || '0', 10);
+  if (!(i >= 0 && i < BASES.length)) i = 0;
+  var b = BASES[i];
+  var im = document.createElement('script');
+  im.type = 'importmap';
+  im.textContent = JSON.stringify({
+    imports: { 'three': b + '/build/three.module.js', 'three/addons/': b + '/examples/jsm/' }
+  });
+  document.head.appendChild(im);
+  window.__LTD_CDN = { index: i, bases: BASES, base: b };
+
+  // 模块（含其依赖）加载失败时自动切换备用 CDN 重载一次，失败则显示错误卡片。
+  window.addEventListener('error', function (e) {
+    var t = e && e.target;
+    if (location.protocol === 'file:') return;
+    if (!t || t.tagName !== 'SCRIPT') return;
+    if (i + 1 < BASES.length) {
+      sessionStorage.setItem('ltd_cdn', String(i + 1));
+      location.reload();
+    } else {
+      showBootError('three.js 加载失败', e.message || '模块请求失败');
+    }
+  }, true);
+
+  function showBootError(title, msg, extra) {
+    var box = document.getElementById('boot');
+    if (!box) return;
+    box.classList.remove('hidden');
+    box.innerHTML =
+      '<div class="boot-card"><div class="boot-ico">!</div><h2>' + title + '</h2>' +
+      '<p>' + (extra || '内置副本 vendor/three 与备用 CDN 均不可用：请确认 vendor 目录完整，或恢复外网后重试。') + '</p>' +
+      (msg ? '<code>' + msg + '</code>' : '') +
+      '<div><button onclick="location.reload()">重新加载</button></div></div>';
+  }
+  window.__LTD_BOOTFAIL = showBootError;
+
+  // ES Module 在 file:// 下会被浏览器 CORS 拦截：直接给出两条可用路径。
+  if (location.protocol === 'file:') {
+    window.__LTD_READY = true;
+    document.addEventListener('DOMContentLoaded', function () {
+      showBootError('请用本地 HTTP 或单文件版打开',
+        'file://' + location.pathname,
+        '浏览器不允许 <b>file://</b> 页面加载外部 ES 模块文件。两种解决办法：' +
+        '<br>① 直接双击打开同目录的 <a href="./standalone.html" style="color:#f0a63a"><b>standalone.html</b></a>（单文件离线版，three.js 已内置，完全不需要联网）' +
+        '<br>② 或在仓库根目录执行 <code style="display:inline;margin:4px 0">node serve.mjs</code>，再访问 ' +
+        '<a href="http://127.0.0.1:5173/laptop-teardown/" style="color:#57cfd6">http://127.0.0.1:5173/laptop-teardown/</a>');
+    });
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      if (!window.__LTD_READY) showBootError('加载超时', 'three.js 无响应（当前源：' + b + '）');
+    }, 15000);
+  });
+})();
+</script>
+<!-- CDN-BOOTSTRAP:END -->
+</head>
+<body>
+
+<div id="app">
+  <!-- ================= 3D 视口 ================= -->
+  <div id="stage">
+    <div id="labels"></div>
+    <div id="tip" class="tip hidden"></div>
+    <div id="hud" class="hud">
+      <span id="hudMode">自由浏览</span><i>·</i><span id="hudHint">拖动旋转 / 滚轮缩放 / 点击零件查看详情</span>
+    </div>
+    <div id="stepToast" class="toast hidden"></div>
+    <div class="corner-marks"><i></i><i></i><i></i><i></i></div>
+  </div>
+
+  <!-- ================= 顶栏 ================= -->
+  <header id="topbar">
+    <button class="icon only-narrow" data-act="collapse-left" title="零件清单">☰</button>
+    <div class="brand">
+      <span class="logo"></span>
+      <span class="bt">笔记本拆解台<i>LAPTOP TEARDOWN · WebGL</i></span>
+    </div>
+    <div class="model-chip" title="机型（虚构示例）">MODEL X14 · 14″ · 18 个部件 · 42 颗螺丝</div>
+
+    <div class="spacer"></div>
+
+    <div class="seg" id="viewSeg">
+      <button data-act="view" data-arg="iso">等轴</button>
+      <button data-act="view" data-arg="top">顶视</button>
+      <button data-act="view" data-arg="front">正视</button>
+      <button data-act="view" data-arg="bottom">底视</button>
+      <button data-act="pose" data-arg="">翻面</button>
+    </div>
+    <div class="seg ghost">
+      <button data-act="toggle" data-arg="labels" class="on" title="零件标注 (L)">标注</button>
+      <button data-act="toggle" data-arg="xray" title="透视/X 光 (X)">透视</button>
+      <button data-act="toggle" data-arg="spin" title="自动旋转 (空格)">旋转</button>
+      <button data-act="toggle" data-arg="clip" title="剖切面 (C)">剖切</button>
+    </div>
+    <input id="clipRange" class="mini-range" type="range" min="-11" max="11" step="0.1" value="11" title="剖切位置" disabled />
+    <button class="icon" data-act="shot" title="保存当前视图 PNG">⤓</button>
+    <button class="icon" data-act="reset" title="重置视图 (R)">⟲</button>
+    <button class="icon" data-act="help" title="操作说明 (?)">?</button>
+    <button class="icon only-narrow" data-act="collapse-right" title="信息面板">ⓘ</button>
+  </header>
+
+  <!-- ================= 左侧：零件清单 / 拆解流程 ================= -->
+  <aside id="left" class="dock">
+    <div class="dock-hd">
+      <div class="seg wide" id="modeSeg">
+        <button data-act="mode" data-arg="free" class="on">自由浏览</button>
+        <button data-act="mode" data-arg="guide">引导拆解</button>
+      </div>
+      <button class="icon desk" data-act="collapse-left" title="收起">‹</button>
+    </div>
+    <div class="dock-bd">
+      <div id="panel-free">
+        <input id="search" class="search" type="search" placeholder="搜索零件 / 英文 / 工具…" />
+        <div id="partList" class="plist"></div>
+        <div class="list-foot"><span id="listCount"></span>
+          <button class="link" data-act="showall">全部显示</button>
+        </div>
+      </div>
+
+      <div id="panel-guide" class="hidden">
+        <div class="gsum">
+          <div><b id="gStep">01</b><span>／ 13 步</span></div>
+          <div class="gbar"><i id="gBar"></i></div>
+          <div class="grow">
+            <span>已卸螺丝 <b id="gScrews">0</b>/42</span>
+            <span>已拆零件 <b id="gParts">0</b>/18</span>
+          </div>
+        </div>
+        <ol id="stepList" class="steps"></ol>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= 右侧：零件信息 ================= -->
+  <aside id="right" class="dock">
+    <div class="dock-hd">
+      <span class="dh">零件信息</span>
+      <button class="icon desk" data-act="collapse-right" title="收起">›</button>
+    </div>
+    <div class="dock-bd" id="info"></div>
+  </aside>
+</div>
+
+<!-- ================= 底栏：时间轴 + 步骤控制 ================= -->
+<footer id="bottombar">
+  <div class="bb-row">
+    <label class="sl">
+      <span class="sl-k">爆炸</span>
+      <input id="explodeRange" type="range" min="0" max="100" step="1" value="0" />
+      <b class="sl-v" id="explodeVal">0%</b>
+    </label>
+    <label class="sl">
+      <span class="sl-k">开合</span>
+      <input id="lidRange" type="range" min="4" max="140" step="1" value="105" />
+      <b class="sl-v" id="lidVal">105°</b>
+    </label>
+    <div class="seg">
+      <button data-act="anim" data-arg="explode">拆解动画</button>
+      <button data-act="anim" data-arg="assemble">装配动画</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="nav">
+      <button class="icon" data-act="step" data-arg="-1" title="上一步 (←)">‹</button>
+      <span id="navLabel">步骤 01 / 13</span>
+      <button class="primary" data-act="step" data-arg="1" title="下一步 (→)">下一步 ›</button>
+    </div>
+  </div>
+  <div class="bb-row chips" id="chips"></div>
+</footer>
+
+<!-- ================= 弹窗 & 启动层 ================= -->
+<div id="help" class="modal hidden">
+  <div class="mcard">
+    <h3>操作说明</h3>
+    <div class="mgrid">
+      <div><b>旋转 / 平移 / 缩放</b><span>左键拖动 · 右键拖动 · 滚轮（移动端单指/双指）</span></div>
+      <div><b>查看零件</b><span>点击任意零件或清单条目 → 右侧显示规格、螺丝、工具与提示</span></div>
+      <div><b>引导拆解</b><span>顶栏切到「引导拆解」：按提示点击<span class="dot"></span>螺丝孔逐个拧下，螺丝卸完后点击高亮零件即可取下，自动进入下一步</span></div>
+      <div><b>翻面工位</b><span>机身内部零件从底部拆装，引导模式会自动把机器翻面；也可手动点「翻面」</span></div>
+      <div><b>爆炸 / 开合</b><span>底栏两个滑杆，或点「拆解动画 / 装配动画」看整体分离过程，相机会自动适应画面；零件标注在爆炸后自动铺开</span></div>
+      <div><b>透视 / 剖切</b><span>透视看穿外壳，剖切面沿深度切开，滑杆调整位置</span></div>
+    </div>
+    <div class="keys">
+      <kbd>1</kbd><kbd>2</kbd> 模式 · <kbd>E</kbd> 爆炸 · <kbd>L</kbd> 标注 · <kbd>X</kbd> 透视 ·
+      <kbd>C</kbd> 剖切 · <kbd>F</kbd> 聚焦 · <kbd>Space</kbd> 旋转 · <kbd>R</kbd> 重置 · <kbd>←</kbd><kbd>→</kbd> 步骤 · <kbd>?</kbd> 帮助
+    </div>
+    <div class="mfoot">
+      <span class="disc">机型、螺丝数与工序为教学演示用虚构数据，不构成真实维修指导。three.js r160 已内置在 vendor/ 与单文件版里，断网也能跑。</span>
+      <button data-act="goto" title="three.js 全部内联，双击即用、无需联网">单文件离线版</button>
+      <button class="primary" data-act="help-close">开始拆解</button>
+    </div>
+  </div>
+</div>
+
+<div id="boot">
+  <div class="boot-card">
+    <div class="spin"></div>
+    <h2>正在装配三维模型…</h2>
+    <p>three.js 依赖加载中（默认使用仓库内置副本 vendor/three，不需要外网）</p>
+  </div>
+</div>
+
+<script type="module" src="./js/app.js"></script>
+</body>
+</html>
