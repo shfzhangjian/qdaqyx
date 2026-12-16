@@ -318,3 +318,7 @@ node serve.mjs          # 启动零依赖静态服务器
 文档检查：`node scripts/check-docs.mjs`。业务与浏览器验证按 agent.md §5 执行。
 
 日志数据与 UI 已分离：[归档与检索说明](changelog/README.md)。看板默认最近 50 条摘要；智能体先用 `node scripts/changelog.mjs search --keyword 关键词 --limit 10` 定位，再按编号读取全文。
+
+跨工作空间交接见 [接收约定](docs/cross-workspace-handoff.md)。QDAQ_GIT 接收入口位于 `D:/Biz-SME-Source/QDAQ_GIT/docs/handoffs/README.md`；行政执法示例已建立目标侧版本对照和未决事项，不以本仓库 src 代替目标代码。
+
+每轮修改审计使用[报告模板](docs/change-report-template.md)，最新报告由docs/change-reports/latest.json指向；完成回复必须有前后差异、修改摘要和未完成项。

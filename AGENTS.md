@@ -9,3 +9,7 @@
 - 示例工单不构成批准；不得代签、虚构验证或自动提交。用户已有明确授权时不重复请求。
 
 - 查询更新历史先运行 `node scripts/changelog.mjs search --keyword 关键词 --limit 10`；默认不读全部日志。分类、归档和按编号读取方法见 `changelog/README.md`。
+
+- 跨工作空间交接遵守 `docs/cross-workspace-handoff.md`；目标代码以 QDAQ_GIT 实际实现为准，不将本仓库 src 状态当作目标现状。
+
+- 每轮完成必须遵守 agent.md 的“差异与审计交付”：提供前后对照、摘要、未完成项及验证证据；有改动须保存审计报告，不以局部完成宣称整个模块完成。
