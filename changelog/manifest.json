@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "total": 21,
+  "total": 28,
   "recentLimit": 50,
   "shardLimit": 100,
   "categories": {
-    "ui": 7,
-    "data": 4,
+    "ui": 14,
+    "data": 10,
     "docs": 16,
     "engineering": 11
   },
@@ -13,13 +13,16 @@
     {
       "month": "2026-12",
       "file": "changelog/index/2026-12.001.json",
-      "count": 4,
+      "count": 11,
       "categories": [
-        "engineering",
         "ui",
+        "data",
+        "engineering",
         "docs"
       ],
       "scopes": [
+        "prototype",
+        "home",
         "build",
         "laptop-teardown"
       ]

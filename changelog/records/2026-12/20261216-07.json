@@ -1,0 +1,14 @@
+{
+  "id": "20261216-07",
+  "date": "2026-12-16",
+  "time": "16:28",
+  "type": "feat",
+  "scope": "home",
+  "categories": ["ui", "data"],
+  "tags": ["首页概览", "看板", "线网图", "线路图例", "线路切换", "SVG内联", "自动适配", "home-dashboard", "demo.html"],
+  "title": "线网图内置线路图例并支持点击切换单条线路",
+  "detail": "改了什么：按人工要求把线路信息放入线网图 box 内并支持点击切换线路——①原外部 .home-metro-legend 图例移入 .home-metro-wrap（中列整列地图容器）内、位于地图舞台上方（统计条之后），改为可交互按钮组：全部 + 8 条线路（1/2/3/4/6/8 号线、蓝谷快线、西海岸快线），每条带色条 .home-metro-legend-dot，新增 .is-active（当前线路高亮）、.home-metro-legend.has-active 其余项降透明度 0.42、hover/focus-visible 与 title 提示；②因 <img> 无法按分组隐藏，将 2D地图（深色版）.svg（186KB，1920×1080，背景 #040A34）源码内联为脚本常量 HOME_MAP_SVG，运行时由 ensureHomeMapSvg() 注入 .home-metro-svg-layer（原 <img> 换成容器，CSS 由 .home-metro-svg-layer img 改为 .home-metro-svg-layer svg）；③applyHomeMapLineFilter() 按 SVG 结构过滤：[id=\"线路名称\"] > g 与 [id=\"地铁\"] > g 仅显示 id 等于当前线路的分组，单线路时隐藏 [id=\"全线换乘站\"]，回到全部时恢复；④homeMapLineBBox() 用 getBBox()+getCTM() 四角变换求单线路屏幕包围盒，homeMapFit() 对单线路加 8% 边距（最小 24px）后调 homeMapFitBox() 计算缩放与居中，全部线路仍按内容包围盒 {x:60,y:38,w:1803,h:1004} 适配；⑤handleHomeLineSelect(name)：点击线路仅显示该线路并自动放大居中，再次点击同一线路或点“全部”回到全部线路；复位按钮回到当前选中线路的适配视图；拖拽/滚轮后置 homeMapUserTouched=true，窗口 resize 时未手动操作才自动重适配；进入 home 时按 ensureHomeMapSvg → applyHomeMapLineFilter → applyHomeMapFit 顺序初始化。\n为什么改：人工反馈“线路信息放到线网图box里，支持点击线路信息切换线网图显示对应的线路”，并附截图圈出线网图与线路信息位置。\n验证方式：2026-12-16 16:20–16:27 无头 Edge + CDP：1920×1080 下 SVG 注入成功（449 path、211 text、8 个线路分组、16 个线路名称标签组），图例在 .home-metro-wrap 内（legendInsideWrap:true）、9 个按钮、默认“全部”高亮；点“1号线”→ 仅 1 号线线组与 2 个标签可见、全线换乘站隐藏、其余图例变暗、transform translate(34.6px,11.3px) scale(0.683)、线体屏幕盒 283–815/868–1264 落在舞台 243–855/596–1536 内；点“蓝谷快线”→ translate(-633.6px,164.2px) scale(0.978)、盒 279–819/892–1239 在舞台内；再点已选线路取消回全部（scale 0.512）；选 3 号线再点“全部”恢复；放大 0.512→0.6144、复位回 0.512；选 2 号线 fit scale 1.27、放大 1.524、复位回 1.27；三档 1920/1600/1366 图例无横向溢出（scrollWidth=clientWidth 936/616/658）、默认 scale 0.512/0.335/0.359、三档点“1号线”后 inside:true（scale 0.683/0.467/0.541）、三列 scrollHeight=clientHeight（928/748/788）、7 个 canvas 非零、控制台 errors: []；ViewImage 人工查看 v6-all/v6-line1/v6-langu 截图正常；node --check 与 @vue/compiler-dom 模板编译（errors 0）通过。仅改 demo.html，index.html 与 2D地图（深色版）.svg 未动。",
+  "pages": ["home"],
+  "author": "AI·Agent",
+  "auditReport": "docs/change-reports/2026-12/20261216-162800-home-dashboard-v5.md"
+}

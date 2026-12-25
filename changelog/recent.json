@@ -1,5 +1,243 @@
 [
   {
+    "id": "20261225-01",
+    "date": "2026-12-25",
+    "time": "22:32",
+    "type": "feat",
+    "scope": "prototype",
+    "title": "提交看板六轮优化与工作组专家库等页面改动",
+    "pages": [
+      "home",
+      "risk-workgroup-expert",
+      "agreement-list",
+      "labor-protection-account",
+      "public-materials-account",
+      "special-labor-protection"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "线网图",
+      "工作组专家库管理",
+      "风险管理",
+      "施工协议登记",
+      "所属中心",
+      "协议编号",
+      "批量删除",
+      "劳动防护用品",
+      "公用物资",
+      "是否需要归还",
+      "批量设置更换周期",
+      "特殊劳动防护用品",
+      "检查回复",
+      "附件上传",
+      "demo.html",
+      "commit",
+      "push"
+    ],
+    "file": "changelog/records/2026-12/20261225-01.json",
+    "auditReport": "docs/change-reports/2026-12/20261225-223200-prototype-batch-commit.md"
+  },
+  {
+    "id": "20261216-08",
+    "date": "2026-12-16",
+    "time": "16:40",
+    "type": "feat",
+    "scope": "home",
+    "title": "线网图去除方形边框并优化缩放交互",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "线网图",
+      "去边框",
+      "缩放",
+      "锚点缩放",
+      "平滑过渡",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-08.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-164000-home-dashboard-v6.md"
+  },
+  {
+    "id": "20261216-07",
+    "date": "2026-12-16",
+    "time": "16:28",
+    "type": "feat",
+    "scope": "home",
+    "title": "线网图内置线路图例并支持点击切换单条线路",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "线网图",
+      "线路图例",
+      "线路切换",
+      "SVG内联",
+      "自动适配",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-07.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-162800-home-dashboard-v5.md"
+  },
+  {
+    "id": "20261216-06",
+    "date": "2026-12-16",
+    "time": "16:17",
+    "type": "feat",
+    "scope": "home",
+    "title": "重排看板中列：信息条通栏平铺",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "中列布局",
+      "统计信息",
+      "线路图例",
+      "应急管理",
+      "趋势图",
+      "通栏",
+      "线网图",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-06.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-161700-home-dashboard-v4.md"
+  },
+  {
+    "id": "20261216-05",
+    "date": "2026-12-16",
+    "time": "15:49",
+    "type": "feat",
+    "scope": "home",
+    "title": "消除看板留白并优化线网图区域显示",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "留白",
+      "线网图",
+      "地图画布",
+      "自适应",
+      "趋势图",
+      "通栏",
+      "响应式",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-05.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-154900-home-dashboard-v3.md"
+  },
+  {
+    "id": "20261216-04",
+    "date": "2026-12-16",
+    "time": "15:30",
+    "type": "feat",
+    "scope": "home",
+    "title": "优化首页看板视觉层次与图表布局",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "看板",
+      "视觉优化",
+      "留白",
+      "图表",
+      "ECharts",
+      "环形图",
+      "趋势图",
+      "安全监察",
+      "行政执法",
+      "违章违纪",
+      "安全教育培训",
+      "事件事故",
+      "响应式",
+      "线网图",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-04.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-153000-home-dashboard-v2.md"
+  },
+  {
+    "id": "20261216-03",
+    "date": "2026-12-16",
+    "time": "15:04",
+    "type": "feat",
+    "scope": "home",
+    "title": "完善首页安全风险隐患综合统计看板",
+    "pages": [
+      "home"
+    ],
+    "author": "AI·Agent",
+    "categories": [
+      "ui",
+      "data"
+    ],
+    "tags": [
+      "首页概览",
+      "安全风险隐患综合统计看板",
+      "看板",
+      "隐患信息",
+      "排查情况",
+      "治理情况",
+      "风险信息",
+      "四级风险",
+      "违章违纪",
+      "行政执法",
+      "安全教育培训",
+      "安全监察",
+      "事件事故",
+      "滚动播放",
+      "线网图",
+      "缩放",
+      "home-dashboard",
+      "demo.html"
+    ],
+    "file": "changelog/records/2026-12/20261216-03.json",
+    "auditReport": "docs/change-reports/2026-12/20261216-150400-home-dashboard.md"
+  },
+  {
     "id": "20261216-02",
     "date": "2026-12-16",
     "time": "10:32",
